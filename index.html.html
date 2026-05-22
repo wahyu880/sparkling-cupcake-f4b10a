@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pendaftaran UKT 2026 – Pagar Nusa Cepedi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --hijau:        #1b4332;
+  --hijau-mid:    #2d6a4f;
+  --hijau-muda:   #40916c;
+  --hijau-terang: #74c69d;
+  --hijau-pale:   #d8f3dc;
+  --emas:         #b7791f;
+  --emas-terang:  #d97706;
+  --emas-pucat:   #fef3c7;
+  --hitam:        #050c05;
+  --krem:         #fdfaf4;
+  --krem-gelap:   #f0ebe0;
+  --abu:          #6b7280;
+  --merah:        #991b1b;
+  --putih:        #ffffff;
+  --border:       rgba(45,106,79,.3);
+  --shadow:       0 20px 60px rgba(5,12,5,.5);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body {
+  font-family:'Crimson Pro',serif;
+  background:var(--hitam);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:30px 16px 60px;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* Textured background */
+body::before {
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(27,67,50,.7) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 20% 80%, rgba(27,67,50,.4) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(27,67,50,.3) 0%, transparent 60%);
+}
+body::after {
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(183,121,31,.03) 60px, rgba(183,121,31,.03) 61px),
+    repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(183,121,31,.03) 60px, rgba(183,121,31,.03) 61px);
+}
+
+/* ─── WRAPPER ─── */
+.wrapper {
+  position:relative;z-index:1;
+  width:100%;max-width:580px;
+}
+
+/* ─── HEADER ─── */
+.site-header {
+  text-align:center;margin-bottom:32px;
+  animation: fadeDown .7s ease both;
+}
+.site-header .badge {
+  display:inline-block;
+  font-family:'Rajdhani',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:4px;text-transform:uppercase;
+  color:var(--hijau-terang);
+  border:1px solid rgba(116,198,157,.3);
+  padding:4px 14px;border-radius:20px;margin-bottom:14px;
+  background:rgba(116,198,157,.07);
+}
+.site-header h1 {
+  font-family:'Cinzel',serif;font-size:clamp(22px,5vw,32px);
+  font-weight:900;color:var(--krem);letter-spacing:2px;
+  line-height:1.15;margin-bottom:6px;
+}
+.site-header h1 span{color:var(--emas-terang)}
+.site-header .sub {
+  font-family:'Crimson Pro',serif;font-style:italic;
+  font-size:16px;color:var(--abu);letter-spacing:.5px;
+}
+.ornament {
+  display:flex;align-items:center;gap:12px;margin:14px 0 0;
+}
+.ornament::before,.ornament::after {
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(183,121,31,.5),transparent);
+}
+.ornament span{color:var(--emas);font-size:13px}
+
+/* ─── CARD ─── */
+.card {
+  background:rgba(13,26,16,.85);
+  border:1px solid rgba(45,106,79,.4);
+  border-radius:8px;
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(116,198,157,.08);
+  overflow:hidden;
+  backdrop-filter:blur(12px);
+}
+
+/* ─── PAGE SYSTEM ─── */
+.page { display:none; animation:slideIn .45s cubic-bezier(.4,0,.2,1) both; }
+.page.active { display:block; }
+@keyframes slideIn {
+  from{opacity:0;transform:translateX(30px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@keyframes slideBack {
+  from{opacity:0;transform:translateX(-30px)}
+  to{opacity:1;transform:translateX(0)}
+}
+.page.back { animation:slideBack .45s cubic-bezier(.4,0,.2,1) both; }
+
+/* ─── PAGE HEADER ─── */
+.page-header {
+  padding:24px 28px 20px;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(135deg,rgba(27,67,50,.6) 0%,rgba(13,26,16,.4) 100%);
+}
+.page-num {
+  font-family:'Rajdhani',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:3px;color:var(--hijau-terang);text-transform:uppercase;margin-bottom:6px;
+}
+.page-title {
+  font-family:'Cinzel',serif;font-size:18px;font-weight:700;
+  color:var(--krem);letter-spacing:1px;margin-bottom:4px;
+}
+.page-desc {
+  font-style:italic;font-size:14px;color:var(--abu);
+}
+
+/* ─── FORM BODY ─── */
+.page-body { padding:24px 28px 28px; }
+
+/* ─── RANTING OPTIONS ─── */
+.ranting-grid {
+  display:flex;flex-direction:column;gap:10px;margin-bottom:24px;
+}
+.ranting-opt {
+  position:relative;cursor:pointer;
+}
+.ranting-opt input[type=radio]{display:none}
+.ranting-label {
+  display:flex;align-items:center;gap:14px;
+  padding:13px 16px;border-radius:6px;
+  border:1px solid rgba(45,106,79,.35);
+  background:rgba(27,67,50,.15);
+  transition:all .2s;cursor:pointer;
+  user-select:none;
+}
+.ranting-label:hover {
+  border-color:var(--hijau-muda);
+  background:rgba(27,67,50,.35);
+}
+.ranting-opt input:checked + .ranting-label {
+  border-color:var(--hijau-terang);
+  background:rgba(64,145,108,.15);
+  box-shadow:0 0 0 1px rgba(116,198,157,.2);
+}
+.ranting-radio {
+  width:18px;height:18px;border-radius:50%;flex-shrink:0;
+  border:2px solid rgba(116,198,157,.4);
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .2s;
+}
+.ranting-opt input:checked + .ranting-label .ranting-radio {
+  border-color:var(--hijau-terang);
+}
+.ranting-radio::after {
+  content:'';width:8px;height:8px;border-radius:50%;
+  background:var(--hijau-terang);opacity:0;transform:scale(0);
+  transition:all .2s;
+}
+.ranting-opt input:checked + .ranting-label .ranting-radio::after {
+  opacity:1;transform:scale(1);
+}
+.ranting-name {
+  font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;
+  letter-spacing:1px;color:var(--krem);flex:1;
+}
+.ranting-code-hint {
+  font-family:'Rajdhani',sans-serif;font-size:11px;
+  color:var(--abu);letter-spacing:1px;
+}
+
+/* ─── KODE AKSES ─── */
+.kode-section {
+  background:rgba(183,121,31,.06);
+  border:1px solid rgba(183,121,31,.2);
+  border-radius:6px;padding:16px;margin-bottom:24px;
+}
+.kode-label {
+  font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--emas);margin-bottom:8px;
+  display:flex;align-items:center;gap:6px;
+}
+.kode-label::before{content:'🔑'}
+.kode-input-wrap{position:relative}
+.kode-input {
+  width:100%;background:rgba(0,0,0,.4);
+  border:1px solid rgba(183,121,31,.25);
+  border-bottom:2px solid rgba(183,121,31,.4);
+  border-radius:4px;
+  padding:11px 44px 11px 14px;
+  font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:600;
+  letter-spacing:3px;color:var(--krem);outline:none;
+  text-transform:uppercase;transition:all .2s;
+}
+.kode-input:focus{border-bottom-color:var(--emas-terang);background:rgba(183,121,31,.07)}
+.kode-input.error{border-color:var(--merah)!important;animation:shake .4s ease}
+.kode-input.success{border-color:var(--hijau-terang)!important}
+.kode-toggle {
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;color:var(--abu);font-size:16px;
+  transition:color .2s;padding:2px;
+}
+.kode-toggle:hover{color:var(--emas)}
+.kode-hint{font-size:12px;color:var(--abu);font-style:italic;margin-top:6px}
+.kode-error{font-size:13px;color:#f87171;margin-top:6px;display:none;font-family:'Rajdhani',sans-serif}
+.kode-error.show{display:block;animation:fadeIn .3s ease}
+
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── FIELD ─── */
+.field{margin-bottom:18px}
+.field-label {
+  font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--hijau-terang);margin-bottom:7px;
+  display:flex;align-items:center;gap:5px;
+}
+.required-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--emas-terang);display:inline-block;
+}
+.field-input {
+  width:100%;background:rgba(0,0,0,.35);
+  border:1px solid var(--border);
+  border-bottom:2px solid var(--hijau-mid);
+  border-radius:4px;padding:11px 14px;
+  font-family:'Crimson Pro',serif;font-size:15px;
+  color:var(--krem);outline:none;transition:all .2s;
+}
+.field-input:focus{border-bottom-color:var(--hijau-terang);background:rgba(27,67,50,.15)}
+.field-input.error-field{border-bottom-color:var(--merah)!important}
+select.field-input option{background:#111;font-family:'Rajdhani',sans-serif}
+.field-error{font-family:'Rajdhani',sans-serif;font-size:12px;color:#f87171;margin-top:5px;display:none}
+.field-error.show{display:block}
+.optional-tag{
+  font-size:10px;color:var(--abu);font-weight:400;
+  letter-spacing:1px;margin-left:4px;font-family:'Rajdhani',sans-serif;
+}
+
+/* ─── SELECTED RANTING INFO ─── */
+.selected-info {
+  display:flex;align-items:center;gap:10px;
+  background:rgba(64,145,108,.12);
+  border:1px solid rgba(116,198,157,.2);
+  border-radius:5px;padding:10px 14px;margin-bottom:20px;
+}
+.selected-info .dot{width:8px;height:8px;border-radius:50%;background:var(--hijau-terang);flex-shrink:0}
+.selected-info span{font-family:'Rajdhani',sans-serif;font-size:13px;color:var(--hijau-terang);letter-spacing:1px}
+.selected-info strong{color:var(--krem);font-size:14px}
+
+/* ─── BUTTONS ─── */
+.btn-row{display:flex;gap:10px;margin-top:6px}
+.btn {
+  flex:1;padding:13px 20px;border-radius:5px;
+  font-family:'Cinzel',serif;font-size:12px;font-weight:700;
+  letter-spacing:2px;cursor:pointer;border:none;
+  text-transform:uppercase;transition:all .22s;
+}
+.btn-primary {
+  background:linear-gradient(135deg,var(--hijau-mid),var(--hijau));
+  color:var(--hijau-pale);border:1px solid rgba(116,198,157,.3);
+}
+.btn-primary:hover{background:linear-gradient(135deg,var(--hijau-muda),var(--hijau-mid));box-shadow:0 4px 20px rgba(64,145,108,.3)}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed}
+.btn-secondary {
+  flex:none;padding:13px 18px;
+  background:transparent;color:var(--abu);
+  border:1px solid rgba(107,114,128,.3);
+}
+.btn-secondary:hover{border-color:var(--abu);color:var(--krem)}
+.btn-submit {
+  background:linear-gradient(135deg,var(--emas),var(--emas-terang));
+  color:var(--hitam);border:none;
+  font-weight:900;letter-spacing:2px;
+}
+.btn-submit:hover{box-shadow:0 4px 24px rgba(217,119,6,.4);transform:translateY(-1px)}
+.btn-submit:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+/* ─── SUCCESS PAGE ─── */
+.success-body{padding:40px 28px;text-align:center}
+.success-icon{font-size:52px;margin-bottom:16px;animation:pop .5s cubic-bezier(.4,0,.2,1) both .1s}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.success-title{font-family:'Cinzel',serif;font-size:20px;font-weight:700;color:var(--hijau-terang);margin-bottom:8px}
+.success-msg{font-style:italic;font-size:15px;color:var(--abu);line-height:1.6;margin-bottom:24px}
+.receipt {
+  background:rgba(27,67,50,.2);border:1px solid var(--border);
+  border-radius:6px;padding:16px;text-align:left;margin-bottom:20px;
+}
+.receipt-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(45,106,79,.15);font-size:14px}
+.receipt-row:last-child{border:none}
+.receipt-key{color:var(--abu);font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.receipt-val{color:var(--krem);font-weight:600;text-align:right}
+
+/* ─── REKAP ─── */
+.rekap-toggle {
+  text-align:center;margin-top:28px;
+}
+.btn-rekap {
+  background:rgba(183,121,31,.1);color:var(--emas-terang);
+  border:1px solid rgba(183,121,31,.3);border-radius:5px;
+  padding:10px 24px;font-family:'Cinzel',serif;font-size:11px;
+  font-weight:700;letter-spacing:2px;cursor:pointer;
+  text-transform:uppercase;transition:all .2s;
+}
+.btn-rekap:hover{background:rgba(183,121,31,.2);box-shadow:0 0 16px rgba(183,121,31,.2)}
+
+.rekap-panel {
+  display:none;margin-top:20px;
+  background:rgba(13,26,16,.9);border:1px solid rgba(183,121,31,.3);
+  border-radius:8px;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.rekap-panel.open{display:block;animation:slideIn .4s ease both}
+.rekap-head {
+  padding:18px 24px;border-bottom:1px solid rgba(183,121,31,.2);
+  background:linear-gradient(135deg,rgba(27,67,50,.5) 0%,rgba(13,26,16,.3) 100%);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.rekap-head-title{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:var(--emas-terang);letter-spacing:2px}
+.rekap-total-badge {
+  font-family:'Cinzel',serif;font-size:20px;font-weight:900;color:var(--emas-terang);
+  background:rgba(183,121,31,.1);border:1px solid rgba(183,121,31,.3);
+  border-radius:4px;padding:4px 14px;
+}
+.rekap-body{padding:20px 24px}
+.rekap-section{margin-bottom:22px}
+.rekap-section-title {
+  font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;color:var(--hijau-terang);
+  margin-bottom:10px;padding-bottom:6px;
+  border-bottom:1px solid rgba(116,198,157,.15);
+}
+.rekap-bars{display:flex;flex-direction:column;gap:7px}
+.rekap-bar-row{display:flex;align-items:center;gap:10px}
+.rekap-bar-label{
+  font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:600;
+  color:var(--krem);width:100px;flex-shrink:0;letter-spacing:.5px;
+}
+.rekap-bar-track{flex:1;height:8px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden}
+.rekap-bar-fill{height:100%;background:linear-gradient(90deg,var(--hijau-mid),var(--hijau-terang));border-radius:4px;transition:width .6s cubic-bezier(.4,0,.2,1) .1s;width:0%}
+.rekap-bar-count{
+  font-family:'Cinzel',serif;font-size:13px;font-weight:700;
+  color:var(--emas-terang);width:28px;text-align:right;flex-shrink:0;
+}
+.rekap-footer{
+  padding:14px 24px;border-top:1px solid var(--border);
+  display:flex;justify-content:flex-end;gap:10px;
+}
+.btn-clear-rekap {
+  background:transparent;border:1px solid rgba(153,27,27,.4);
+  color:#f87171;border-radius:4px;padding:7px 16px;
+  font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:2px;cursor:pointer;text-transform:uppercase;transition:all .2s;
+}
+.btn-clear-rekap:hover{background:rgba(153,27,27,.15)}
+.btn-export-rekap {
+  background:rgba(183,121,31,.1);border:1px solid rgba(183,121,31,.3);
+  color:var(--emas-terang);border-radius:4px;padding:7px 16px;
+  font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:2px;cursor:pointer;text-transform:uppercase;transition:all .2s;
+}
+.btn-export-rekap:hover{background:rgba(183,121,31,.2)}
+
+/* peserta list in rekap */
+.peserta-list{margin-top:14px}
+.peserta-list-title{font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:2px;color:var(--abu);text-transform:uppercase;margin-bottom:8px}
+.peserta-item {
+  display:flex;align-items:center;gap:10px;padding:8px 12px;
+  background:rgba(27,67,50,.1);border:1px solid rgba(45,106,79,.2);
+  border-radius:4px;margin-bottom:5px;font-size:13px;
+}
+.peserta-item-num{font-family:'Cinzel',serif;font-size:11px;color:var(--abu);width:22px;flex-shrink:0}
+.peserta-item-name{flex:1;color:var(--krem);font-weight:600}
+.peserta-item-ranting{font-family:'Rajdhani',sans-serif;font-size:11px;color:var(--hijau-terang);letter-spacing:1px}
+.peserta-item-sabuk{font-family:'Rajdhani',sans-serif;font-size:11px;color:var(--emas);letter-spacing:.5px}
+
+/* ─── PROGRESS BAR ─── */
+.progress-bar-wrap{padding:0 28px 0;margin-bottom:-1px}
+.progress-steps{display:flex;gap:0;margin-bottom:0}
+.p-step{
+  flex:1;height:3px;
+  background:rgba(45,106,79,.2);
+  transition:background .3s;
+}
+.p-step.done{background:var(--hijau-terang)}
+.p-step.active{background:var(--emas)}
+
+/* empty state */
+.empty-state{text-align:center;padding:28px 0;color:var(--abu);font-style:italic;font-size:14px}
+
+@media(max-width:480px){
+  .page-body{padding:18px 18px 22px}
+  .page-header{padding:18px 18px 14px}
+  .rekap-body{padding:16px 16px}
+  .rekap-head{padding:14px 16px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- SITE HEADER -->
+  <div class="site-header">
+    <div class="badge">Pagar Nusa · Perguruan Cepedi</div>
+    <h1>PENDAFTARAN <span>UKT 2026</span></h1>
+    <div class="sub">Ujian Kenaikan Tingkat</div>
+    <div class="ornament"><span>✦</span></div>
+  </div>
+
+  <!-- CARD -->
+  <div class="card">
+
+    <!-- PROGRESS -->
+    <div class="progress-bar-wrap">
+      <div class="progress-steps">
+        <div class="p-step active" id="ps1"></div>
+        <div class="p-step" id="ps2"></div>
+        <div class="p-step" id="ps3"></div>
+      </div>
+    </div>
+
+    <!-- ══ PAGE 1: PILIH RANTING + KODE ══ -->
+    <div class="page active" id="page1">
+      <div class="page-header">
+        <div class="page-num">Langkah 1 dari 2</div>
+        <div class="page-title">Pilih Ranting / Rayon</div>
+        <div class="page-desc">Harap diperiksa kembali sebelum mengirimkan jawaban</div>
+      </div>
+      <div class="page-body">
+
+        <div class="ranting-grid">
+          <label class="ranting-opt">
+            <input type="radio" name="ranting" value="MASDA">
+            <div class="ranting-label">
+              <div class="ranting-radio"></div>
+              <div class="ranting-name">MASDA</div>
+              <div class="ranting-code-hint">Kode diperlukan</div>
+            </div>
+          </label>
+          <label class="ranting-opt">
+            <input type="radio" name="ranting" value="UKASA">
+            <div class="ranting-label">
+              <div class="ranting-radio"></div>
+              <div class="ranting-name">UKASA</div>
+              <div class="ranting-code-hint">Kode diperlukan</div>
+            </div>
+          </label>
+          <label class="ranting-opt">
+            <input type="radio" name="ranting" value="DENGOK">
+            <div class="ranting-label">
+              <div class="ranting-radio"></div>
+              <div class="ranting-name">DENGOK</div>
+              <div class="ranting-code-hint">Kode diperlukan</div>
+            </div>
+          </label>
+          <label class="ranting-opt">
+            <input type="radio" name="ranting" value="DADAPAN">
+            <div class="ranting-label">
+              <div class="ranting-radio"></div>
+              <div class="ranting-name">DADAPAN</div>
+              <div class="ranting-code-hint">Kode diperlukan</div>
+            </div>
+          </label>
+          <label class="ranting-opt">
+            <input type="radio" name="ranting" value="UNISLA">
+            <div class="ranting-label">
+              <div class="ranting-radio"></div>
+              <div class="ranting-name">UNISLA</div>
+              <div class="ranting-code-hint">Kode diperlukan</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="kode-section">
+          <div class="kode-label">Kode Akses Ranting</div>
+          <div class="kode-input-wrap">
+            <input class="kode-input" type="password" id="kode-input"
+              placeholder="Masukkan kode..." autocomplete="off" maxlength="10">
+            <button class="kode-toggle" type="button" onclick="toggleKode()" id="kode-eye">👁</button>
+          </div>
+          <div class="kode-hint">Kode diberikan oleh pelatih / pembina rantingmu</div>
+          <div class="kode-error" id="kode-error">
+            ✗ Kode salah atau ranting tidak sesuai. Silakan coba lagi.
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="verifyKode()">Lanjut →</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══ PAGE 2: BIODATA ══ -->
+    <div class="page" id="page2">
+      <div class="page-header">
+        <div class="page-num">Langkah 2 dari 2</div>
+        <div class="page-title">Biodata Peserta</div>
+        <div class="page-desc">Harap diperiksa kembali sebelum mengirimkan jawaban</div>
+      </div>
+      <div class="page-body">
+
+        <div class="selected-info" id="selected-info">
+          <div class="dot"></div>
+          <span>Ranting: <strong id="selected-ranting-label">—</strong></span>
+        </div>
+
+        <div class="field">
+          <div class="field-label"><div class="required-dot"></div>Nama Lengkap</div>
+          <input class="field-input" type="text" id="f-nama" placeholder="Tulis nama lengkap sesuai KTA..." oninput="clearErr('f-nama')">
+          <div class="field-error" id="e-nama">Nama lengkap wajib diisi</div>
+        </div>
+
+        <div class="field">
+          <div class="field-label"><div class="required-dot"></div>Tingkat Sabuk Saat Ini</div>
+          <select class="field-input" id="f-sabuk-ini" onchange="clearErr('f-sabuk-ini')">
+            <option value="">— Pilih tingkat sabuk saat ini —</option>
+            <option value="POLOS">POLOS</option>
+            <option value="PUTIH">PUTIH</option>
+            <option value="HIJAU">HIJAU</option>
+            <option value="MERAH SATU">MERAH SATU</option>
+            <option value="MERAH DUA">MERAH DUA</option>
+          </select>
+          <div class="field-error" id="e-sabuk-ini">Pilih tingkat sabuk saat ini</div>
+        </div>
+
+        <div class="field">
+          <div class="field-label"><div class="required-dot"></div>Tingkat Sabuk yang Diujikan</div>
+          <select class="field-input" id="f-sabuk-uji" onchange="clearErr('f-sabuk-uji')">
+            <option value="">— Pilih sabuk yang akan diujikan —</option>
+            <option value="PUTIH">PUTIH</option>
+            <option value="HIJAU">HIJAU</option>
+            <option value="MERAH SATU">MERAH SATU</option>
+            <option value="MERAH DUA">MERAH DUA</option>
+            <option value="BIRU SATU">BIRU SATU</option>
+          </select>
+          <div class="field-error" id="e-sabuk-uji">Pilih sabuk yang akan diujikan</div>
+        </div>
+
+        <div class="field">
+          <div class="field-label"><div class="required-dot"></div>Nama Pelatih</div>
+          <input class="field-input" type="text" id="f-pelatih" placeholder="Nama pelatih / pembina..." oninput="clearErr('f-pelatih')">
+          <div class="field-error" id="e-pelatih">Nama pelatih wajib diisi</div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">Nomor WhatsApp <span class="optional-tag">(opsional)</span></div>
+          <input class="field-input" type="tel" id="f-wa" placeholder="08xx-xxxx-xxxx">
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="goBack()">← Kembali</button>
+          <button class="btn btn-submit" onclick="submitForm()">Kirim Pendaftaran ✦</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══ PAGE 3: SUKSES ══ -->
+    <div class="page" id="page3">
+      <div class="success-body">
+        <div class="success-icon">✅</div>
+        <div class="success-title">Pendaftaran Berhasil!</div>
+        <div class="success-msg">
+          Data kamu telah tersimpan. Panitia akan menghubungi<br>melalui WhatsApp untuk informasi teknis ujian.<br>
+          <em>Jazakumullah khairan.</em>
+        </div>
+        <div class="receipt" id="receipt"></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="daftarLagi()">+ Daftar Peserta Lain</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /card -->
+
+  <!-- REKAP TOGGLE -->
+  <div class="rekap-toggle">
+    <button class="btn-rekap" onclick="toggleRekap()">📊 Lihat Rekap Pendaftar</button>
+  </div>
+
+  <!-- REKAP PANEL -->
+  <div class="rekap-panel" id="rekap-panel">
+    <div class="rekap-head">
+      <div class="rekap-head-title">✦ Rekap Pendaftaran UKT 2026</div>
+      <div class="rekap-total-badge" id="rekap-total-num">0</div>
+    </div>
+    <div class="rekap-body">
+
+      <div class="rekap-section">
+        <div class="rekap-section-title">Jumlah Peserta per Ranting</div>
+        <div class="rekap-bars" id="rekap-ranting"></div>
+      </div>
+
+      <div class="rekap-section">
+        <div class="rekap-section-title">Jumlah Peserta per Sabuk Diujikan</div>
+        <div class="rekap-bars" id="rekap-sabuk"></div>
+      </div>
+
+      <div class="rekap-section">
+        <div class="rekap-section-title">Daftar Peserta</div>
+        <div class="peserta-list" id="rekap-list"></div>
+      </div>
+
+    </div>
+    <div class="rekap-footer">
+      <button class="btn-clear-rekap" onclick="clearData()">🗑 Hapus Semua Data</button>
+      <button class="btn-export-rekap" onclick="exportCSV()">⬇ Export CSV</button>
+    </div>
+  </div>
+
+</div><!-- /wrapper -->
+
+<script>
+// ════════════════════════════════════════════════
+//  KODE AKSES
+// ════════════════════════════════════════════════
+const KODE = {
+  MASDA:   'MSD2026',
+  UKASA:   'UKS2026',
+  DENGOK:  'DNG2026',
+  DADAPAN: 'DPN2026',
+  UNISLA:  'UNS2026',
+};
+
+let selectedRanting = '';
+
+// ════════════════════════════════════════════════
+//  STORAGE
+// ════════════════════════════════════════════════
+function getData() {
+  try { return JSON.parse(localStorage.getItem('ukt2026') || '[]'); }
+  catch(e) { return []; }
+}
+function saveData(arr) {
+  localStorage.setItem('ukt2026', JSON.stringify(arr));
+}
+
+// ════════════════════════════════════════════════
+//  PAGE NAVIGATION
+// ════════════════════════════════════════════════
+function showPage(n, direction) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active','back'));
+  const pg = document.getElementById('page'+n);
+  if(direction === 'back') pg.classList.add('back');
+  pg.classList.add('active');
+  // Progress
+  ['ps1','ps2','ps3'].forEach((id,i) => {
+    const el = document.getElementById(id);
+    el.className = 'p-step';
+    if(i+1 < n) el.classList.add('done');
+    else if(i+1 === n) el.classList.add('active');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ════════════════════════════════════════════════
+//  VERIFY KODE
+// ════════════════════════════════════════════════
+function verifyKode() {
+  const rantingEl = document.querySelector('input[name=ranting]:checked');
+  const kodeEl = document.getElementById('kode-input');
+  const errEl = document.getElementById('kode-error');
+
+  // Reset error
+  errEl.classList.remove('show');
+  kodeEl.classList.remove('error','success');
+
+  if (!rantingEl) {
+    kodeEl.classList.add('error');
+    errEl.textContent = '✗ Pilih ranting terlebih dahulu.';
+    errEl.classList.add('show');
+    return;
+  }
+
+  const ranting = rantingEl.value;
+  const kode = kodeEl.value.trim().toUpperCase();
+
+  if (!kode) {
+    kodeEl.classList.add('error');
+    errEl.textContent = '✗ Masukkan kode akses rantingmu.';
+    errEl.classList.add('show');
+    return;
+  }
+
+  if (KODE[ranting] !== kode) {
+    kodeEl.classList.add('error');
+    errEl.textContent = '✗ Kode salah. Hubungi pelatihmu untuk mendapatkan kode yang benar.';
+    errEl.classList.add('show');
+    // Reset to page 1 (already on it) — just shake
+    setTimeout(() => {
+      kodeEl.value = '';
+      kodeEl.classList.remove('error');
+    }, 1500);
+    return;
+  }
+
+  // SUCCESS
+  kodeEl.classList.add('success');
+  selectedRanting = ranting;
+  document.getElementById('selected-ranting-label').textContent = ranting;
+  setTimeout(() => showPage(2), 300);
+}
+
+// ════════════════════════════════════════════════
+//  GO BACK
+// ════════════════════════════════════════════════
+function goBack() {
+  document.getElementById('kode-input').value = '';
+  document.getElementById('kode-input').classList.remove('error','success');
+  document.getElementById('kode-error').classList.remove('show');
+  showPage(1, 'back');
+}
+
+// ════════════════════════════════════════════════
+//  TOGGLE KODE VISIBILITY
+// ════════════════════════════════════════════════
+function toggleKode() {
+  const inp = document.getElementById('kode-input');
+  const btn = document.getElementById('kode-eye');
+  if(inp.type === 'password'){inp.type='text';btn.textContent='🙈';}
+  else{inp.type='password';btn.textContent='👁';}
+}
+
+// ════════════════════════════════════════════════
+//  FORM VALIDATION
+// ════════════════════════════════════════════════
+function clearErr(id) {
+  document.getElementById(id).classList.remove('error-field');
+  const eId = id.replace('f-','e-');
+  const eEl = document.getElementById(eId);
+  if(eEl) eEl.classList.remove('show');
+}
+
+function validateBiodata() {
+  let ok = true;
+  const checks = [
+    {id:'f-nama', eid:'e-nama', msg:'Nama lengkap wajib diisi'},
+    {id:'f-sabuk-ini', eid:'e-sabuk-ini', msg:'Pilih tingkat sabuk saat ini'},
+    {id:'f-sabuk-uji', eid:'e-sabuk-uji', msg:'Pilih sabuk yang akan diujikan'},
+    {id:'f-pelatih', eid:'e-pelatih', msg:'Nama pelatih wajib diisi'},
+  ];
+  checks.forEach(c => {
+    const el = document.getElementById(c.id);
+    const eel = document.getElementById(c.eid);
+    if(!el.value.trim()){
+      el.classList.add('error-field');
+      eel.classList.add('show');
+      ok = false;
+    }
+  });
+  return ok;
+}
+
+// ════════════════════════════════════════════════
+//  URL GOOGLE APPS SCRIPT
+//  Ganti dengan URL deployment kamu setelah deploy
+// ════════════════════════════════════════════════
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyvVSPyXzu16umobAH8GVMAUtECk6Mur2ahMRNQa-OcFe6S1anGIBLNqIYHagpcE8dKuw/exec';
+
+// ════════════════════════════════════════════════
+//  SUBMIT
+// ════════════════════════════════════════════════
+async function submitForm() {
+  if(!validateBiodata()) return;
+
+  const entry = {
+    id: Date.now(),
+    waktu: new Date().toLocaleString('id-ID'),
+    ranting: selectedRanting,
+    nama: document.getElementById('f-nama').value.trim(),
+    sabukIni: document.getElementById('f-sabuk-ini').value,
+    sabukUji: document.getElementById('f-sabuk-uji').value,
+    pelatih: document.getElementById('f-pelatih').value.trim(),
+    wa: document.getElementById('f-wa').value.trim() || '—',
+  };
+
+  // Simpan lokal dulu
+  const data = getData();
+  data.push(entry);
+  saveData(data);
+
+  // Tampilkan loading di tombol
+  const btnSubmit = document.querySelector('.btn-submit');
+  btnSubmit.disabled = true;
+  btnSubmit.textContent = '⏳ Mengirim...';
+
+  // Kirim ke Google Sheets jika URL sudah diisi
+  let statusSheets = 'lokal';
+  if (SCRIPT_URL && SCRIPT_URL !== 'GANTI_DENGAN_URL_SCRIPT_KAMU') {
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify(entry),
+      });
+      statusSheets = 'berhasil';
+    } catch(err) {
+      statusSheets = 'gagal (periksa koneksi internet)';
+      // Data tetap tersimpan lokal, tidak hilang
+    }
+  }
+
+  // Kembalikan tombol
+  btnSubmit.disabled = false;
+  btnSubmit.textContent = 'Kirim Pendaftaran ✦';
+
+  // Receipt
+  const sheetsInfo = statusSheets === 'berhasil'
+    ? '<div class="receipt-row"><span class="receipt-key">Google Sheets</span><span class="receipt-val" style="color:#74c69d">✓ Tersimpan</span></div>'
+    : statusSheets === 'lokal'
+    ? '<div class="receipt-row"><span class="receipt-key">Penyimpanan</span><span class="receipt-val" style="color:#fbbf24">Lokal (belum terhubung Sheets)</span></div>'
+    : `<div class="receipt-row"><span class="receipt-key">Google Sheets</span><span class="receipt-val" style="color:#f87171">⚠ ${statusSheets}</span></div>`;
+
+  const receipt = document.getElementById('receipt');
+  receipt.innerHTML = `
+    <div class="receipt-row"><span class="receipt-key">Nama</span><span class="receipt-val">${entry.nama}</span></div>
+    <div class="receipt-row"><span class="receipt-key">Ranting</span><span class="receipt-val">${entry.ranting}</span></div>
+    <div class="receipt-row"><span class="receipt-key">Sabuk Saat Ini</span><span class="receipt-val">${entry.sabukIni}</span></div>
+    <div class="receipt-row"><span class="receipt-key">Sabuk Diujikan</span><span class="receipt-val">${entry.sabukUji}</span></div>
+    <div class="receipt-row"><span class="receipt-key">Pelatih</span><span class="receipt-val">${entry.pelatih}</span></div>
+    <div class="receipt-row"><span class="receipt-key">WhatsApp</span><span class="receipt-val">${entry.wa}</span></div>
+    <div class="receipt-row"><span class="receipt-key">Waktu Daftar</span><span class="receipt-val">${entry.waktu}</span></div>
+    ${sheetsInfo}
+  `;
+
+  showPage(3);
+  updateRekap();
+}
+
+// ════════════════════════════════════════════════
+//  DAFTAR LAGI
+// ════════════════════════════════════════════════
+function daftarLagi() {
+  // Reset fields but keep ranting
+  ['f-nama','f-wa'].forEach(id => document.getElementById(id).value = '');
+  ['f-sabuk-ini','f-sabuk-uji','f-pelatih'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el.tagName === 'SELECT') el.selectedIndex = 0;
+    else el.value = '';
+  });
+  // Clear errors
+  document.querySelectorAll('.field-error').forEach(e => e.classList.remove('show'));
+  document.querySelectorAll('.field-input').forEach(e => e.classList.remove('error-field'));
+  showPage(2);
+}
+
+// ════════════════════════════════════════════════
+//  REKAP
+// ════════════════════════════════════════════════
+function toggleRekap() {
+  const panel = document.getElementById('rekap-panel');
+  panel.classList.toggle('open');
+  if(panel.classList.contains('open')) updateRekap();
+}
+
+function updateRekap() {
+  const data = getData();
+  const total = data.length;
+  document.getElementById('rekap-total-num').textContent = total + ' Peserta';
+
+  // Per ranting
+  const rantings = ['MASDA','UKASA','DENGOK','DADAPAN','UNISLA'];
+  const rantingCount = {};
+  rantings.forEach(r => rantingCount[r] = 0);
+  data.forEach(d => { if(rantingCount[d.ranting] !== undefined) rantingCount[d.ranting]++; });
+
+  const maxR = Math.max(...Object.values(rantingCount), 1);
+  const rekapR = document.getElementById('rekap-ranting');
+  rekapR.innerHTML = '';
+  rantings.forEach(r => {
+    const c = rantingCount[r];
+    rekapR.innerHTML += `
+      <div class="rekap-bar-row">
+        <div class="rekap-bar-label">${r}</div>
+        <div class="rekap-bar-track"><div class="rekap-bar-fill" style="width:${(c/maxR)*100}%"></div></div>
+        <div class="rekap-bar-count">${c}</div>
+      </div>`;
+  });
+
+  // Per sabuk diujikan
+  const sabukList = ['PUTIH','HIJAU','MERAH SATU','MERAH DUA','BIRU SATU'];
+  const sabukCount = {};
+  sabukList.forEach(s => sabukCount[s] = 0);
+  data.forEach(d => { if(sabukCount[d.sabukUji] !== undefined) sabukCount[d.sabukUji]++; });
+
+  const maxS = Math.max(...Object.values(sabukCount), 1);
+  const rekapS = document.getElementById('rekap-sabuk');
+  rekapS.innerHTML = '';
+  sabukList.forEach(s => {
+    const c = sabukCount[s];
+    rekapS.innerHTML += `
+      <div class="rekap-bar-row">
+        <div class="rekap-bar-label">${s}</div>
+        <div class="rekap-bar-track"><div class="rekap-bar-fill" style="width:${(c/maxS)*100}%"></div></div>
+        <div class="rekap-bar-count">${c}</div>
+      </div>`;
+  });
+
+  // List
+  const listEl = document.getElementById('rekap-list');
+  if(data.length === 0){
+    listEl.innerHTML = '<div class="empty-state">Belum ada pendaftar</div>';
+  } else {
+    listEl.innerHTML = `<div class="peserta-list-title">Total ${total} pendaftar</div>`;
+    [...data].reverse().forEach((d,i) => {
+      listEl.innerHTML += `
+        <div class="peserta-item">
+          <div class="peserta-item-num">${total-i}</div>
+          <div class="peserta-item-name">${d.nama}</div>
+          <div class="peserta-item-ranting">${d.ranting}</div>
+          <div class="peserta-item-sabuk">→ ${d.sabukUji}</div>
+        </div>`;
+    });
+  }
+
+  // Trigger bar animations
+  setTimeout(() => {
+    document.querySelectorAll('.rekap-bar-fill').forEach(el => {
+      const w = el.style.width;
+      el.style.width = '0%';
+      setTimeout(() => el.style.width = w, 50);
+    });
+  }, 100);
+}
+
+// ════════════════════════════════════════════════
+//  EXPORT CSV
+// ════════════════════════════════════════════════
+function exportCSV() {
+  const data = getData();
+  if(!data.length){ alert('Belum ada data pendaftar.'); return; }
+  const header = ['No','Waktu','Nama','Ranting','Sabuk Saat Ini','Sabuk Diujikan','Pelatih','WhatsApp'];
+  const rows = data.map((d,i) => [i+1,d.waktu,d.nama,d.ranting,d.sabukIni,d.sabukUji,d.pelatih,d.wa]);
+  const csv = [header,...rows].map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+  a.download = 'pendaftaran-ukt-2026.csv';
+  a.click();
+}
+
+// ════════════════════════════════════════════════
+//  CLEAR DATA
+// ════════════════════════════════════════════════
+function clearData() {
+  if(!confirm('Hapus semua data pendaftar? Tindakan ini tidak bisa dibatalkan.')) return;
+  localStorage.removeItem('ukt2026');
+  updateRekap();
+}
+
+// ── Enter key support ──
+document.getElementById('kode-input').addEventListener('keydown', e => {
+  if(e.key === 'Enter') verifyKode();
+});
+
+// ── Init ──
+updateRekap();
+</script>
+</body>
+</html>
